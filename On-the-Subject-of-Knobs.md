@@ -16,6 +16,7 @@ Discuss the lights.Next on the arudino 20 light sequences have been created and 
 
 Discuss the switch and win/fail condition
 
+Find a link to a video demonstration below:
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=hkg6uxk4IM4
 " target="_blank"><img src="http://img.youtube.com/vi/hkg6uxk4IM4/0.jpg" 
 alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
