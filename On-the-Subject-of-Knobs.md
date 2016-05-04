@@ -15,3 +15,5 @@ Discuss the potentiometer
 Discuss the lights.Next on the arudino 20 light sequences have been created and 4 assigned to each knob position. One of these light sequences will be chosen and random and sent to display on the LEDs. Once the user turns the knob and flips the switch the lights will either all light up indicating the user has correctly answered or turn off indicating a mistake has been made.  
 
 Discuss the switch and win/fail condition
+
+[![ScreenShot](https://www.youtube.com/watch?v=hkg6uxk4IM4&feature=youtu.be)
