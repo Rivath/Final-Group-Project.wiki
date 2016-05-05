@@ -3,4 +3,7 @@ Another staple of the game Keep Talking and Nobody Explodes is the symbol module
 For our variation of it we used a 16x2 LCD to display the symbols. Like the virtual version 4 symbols were generated but because the LCD could only display 8 custom characters symbols were created by combining 4 LCD segments into one as shown as Xs:
 
 []XX[][]XX[][]XX[][]XX[]  
-[]XX[][]XX[][]XX[][]XX[]
+[]XX[][]XX[][]XX[][]XX[]  
+
+8 custom characters were created in a way that they would connect together or otherwise show describable shapes.
+
