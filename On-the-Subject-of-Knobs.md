@@ -10,9 +10,9 @@ This side consists of 3 main components; a potentiometer, LEDs, and a switch. Th
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/IMG_8431.jpg)
 (Stand alone 'On the Subject of Knobs' set up)
 
-Discuss the potentiometer
+The potentiometer is the device that looks like a knob on the side. A potentiometer is just a variable resistor that can be used, in our case, to smoothly adjust and read in different values. The potentiometer is supplied power and ground and the middle pin is hooked up to an analog pin on the arduino. The value read in on the arduino can range anywhere from 0 to 1023. We want the user to be able to adjust the knob to understandable positions which was chosen to be left, top-left, up, top-right, and right. Each position will correspond to a range of different values. That means the first step is to determine the thresholds for each position which can be done by turning the knob to the extremes, printing the values to the screen, and recording it. In the code if-statements were used comparing current position and thresholds to find the readable position the knob is in. This values is later used to see if it is the correct position.  
  
-Discuss the lights.Next on the arudino 20 light sequences have been created and 4 assigned to each knob position. One of these light sequences will be chosen and random and sent to display on the LEDs. Once the user turns the knob and flips the switch the lights will either all light up indicating the user has correctly answered or turn off indicating a mistake has been made.  
+Next on the arudino 20, 8-length light sequences have been created and 4 of those sequences assigned to each knob position. One of these light sequences will be chosen at random and sent to display on the LEDs. Once the user turns the knob and flips the switch the lights will either all light up indicating the user has correctly answered or the lights will flash once indicating you answered incorrectly.
 
 Discuss the switch and win/fail condition
 
