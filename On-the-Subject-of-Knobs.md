@@ -5,7 +5,7 @@ This side of the cube features a variation of the Keep Talking and Nobody Explod
 (Users Manual 'On the Subject of Knobs')
 
 ## How it Works
-This side consists of 3 main components; a potentiometer, LEDs, and a switch. These are all controlled through use a an arduino. The potentiometer is hooked up to the arduino where the value of it's current resistance out of the total is read. The arduino uses a 10 light array of LEDs for output, displaying random patterns varying each time it is ran. Finally there is a switch which is as input for allowing to user to signal if they have completed positioning the knob.
+This side consists of 3 main components; a potentiometer, LEDs, and a switch. These are all controlled through use a an arduino. The potentiometer is hooked up to the arduino where the value of its current resistance out of the total is read. The arduino uses a 10 light array of LEDs for output, displaying random patterns varying each time it is ran. Finally there is a switch which is as input for allowing to user to signal if they have completed positioning the knob.
 
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/IMG_8431.jpg)
 (Stand alone 'On the Subject of Knobs' set up)
