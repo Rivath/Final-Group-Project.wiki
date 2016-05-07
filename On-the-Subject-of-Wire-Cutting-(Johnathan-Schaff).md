@@ -35,54 +35,55 @@ http://stackoverflow.com/questions/32413209/shuffle-an-array-in-arduino-software
 For the WireCutting code, we decided on using an integer array containing the integers from 1 to 24 in it. Each number represented a different combination of characters that corresponded to wires of 4 different colors. After shuffling the array of integers, another random number would be used to index that array and select a number. This in itself was also a potential problem. Normally due to the lack of clock built into the Arduino Uno, the random() function is unable to generate random numbers with the same sketch. The random seed each will be the same every time the random function is called, and thus will generate the same numbers repeatedly. This requires inputting a pseudo random value for the seed each time. If any analog pins are unused, the usual trick would utilize a analogRead() of that unused analog pin as the input for the randomSeed() function. Luckily, the one analog pin that we have open on the Arduino Uno isn't used for any other purpose, so it functions quite nicely for seeding the puzzles. An alternative solution for the random number generation would be through implementing a sort of clock. The clock would start at the beginning of the code and will only stop once the player has started. By taking the clock to extremely accurate degrees of measurement, the time it takes for the player to press the button each time should be different. Using the micros() function to keep track of this time will be a good input for randomSeed() function. The reason that this is necessary with the Arduino micro-controller is the lack of clock built into it like a normal computer. The clock is normally used for randomness in computers, and without this clock, a variety of measures to ensure randomness must be taken, either though seeding or creating a pseudo clock.
 
 
-    //Game Logic Tree
-      //Situation with at least one wire that is Red and the last wire being Green
-      if ((wire1 == 'R' | wire2 == 'R' | wire3 == 'R' | wire4 == 'R') & wire4 == 'G')
+//Game Logic Tree
+  //Situation with at least one wire that is Red and the last wire being Green
+  if ((wire1 == 'R' | wire2 == 'R' | wire3 == 'R' | wire4 == 'R') & wire4 == 'G')
+  {
+    correctWire = 4;
+    Serial.println("Last 1");//Cut Last Wire
+  }
+  //Situation with at least one wire that is Red and the last wire isn't Green and a blue wire
+  else if ((wire1 == 'R' | wire2 == 'R' | wire3 == 'R' | wire4 == 'R') & wire4 != 'G')
+  {
+    int blueWireCount = 0;
+    if (wire1 == 'B')
+    {
+      blueWireCount++;
+    }
+
+    if (wire2 == 'B')
+    {
+      blueWireCount++;
+    }
+
+    if (wire3 == 'B')
+    {
+      blueWireCount++;
+    }
+
+    if (wire4 == 'B')
+    {
+      blueWireCount++;
+    }
+
+
+    if (blueWireCount <= 1)
+    {
+      correctWire = 3;
+      Serial.println("Third 2");//Cut Third Wire
+    }
+
+    else if (blueWireCount > 1)
+    {
+      if (wire4 == 'B')
       {
         correctWire = 4;
-        Serial.println("Last 1");//Cut Last Wire
       }
-      //Situation with at least one wire that is Red and the last wire isn't Green and a blue wire
-      else if ((wire1 == 'R' | wire2 == 'R' | wire3 == 'R' | wire4 == 'R') & wire4 != 'G')
+
+      else if (wire3 == 'B')
       {
-        int blueWireCount = 0;
-        if (wire1 == 'B')
-        {
-           blueWireCount++;
-        }
-
-        if (wire2 == 'B')
-        {
-          blueWireCount++;
-        }
-
-        if (wire3 == 'B')
-        {
-          blueWireCount++;
-        }
-
-        if (wire4 == 'B')
-        {
-          blueWireCount++;
-        }
-
-        if (blueWireCount <= 1)
-        {
-          correctWire = 3;
-          Serial.println("Third 2");//Cut Third Wire
-        }
-
-        else if (blueWireCount > 1)
-        {
-           if (wire4 == 'B')
-           {
-             correctWire = 4;
-           }
-
-       else if (wire3 == 'B')
-       {
-         correctWire = 3;
-       }
+        correctWire = 3;
+      }
 
       else if (wire2 == 'B')
       {
@@ -167,7 +168,7 @@ For the WireCutting code, we decided on using an integer array containing the in
         Serial.println("Second 7");//Cut the Second Wire
       }
     }
-  }  
+  }
 
 After acquiring this number, several methods would be called to generate the pattern of wires for the touch screen. The first method determines what color wires to generate on the touchscreen. After that method, a second method is called to determine the actual color to paint the wire in terms of the hex value for the color. After that sequence, the correct wire to be cut is determined through a long list of branching if statements to determine the correct wire position depending on the game criteria. This value is stored in an integer variable to be checked later after a wire has been cut. Now that all the variable setup has been established, the initial board is painted to the touchscreen, with each wire painted in the correct order. Now the code enters the loop part to wait for a cut to be made. The touchscreen keeps track of the position via a coordinate system of x,y, and z. The x and y coordinates are used for position on the screen, depending on the rotation and orientation of the screen. The z coordinate is used for pressure and usually the threshold of pressure is never really an issue for detecting the touch on the screen. However, one of the more tedious parts is determining the actual x and y coordinates of the wires and other objects on the screen. This difficulty comes from the differences from the actual objects initial parameters called to create the object and the actual x and y coordinates. This discrepancy is why the debug is turned on so that the x and y coordinates are displayed for the screen. After some trial and error, the appropriate threshold for the x and y coordinates are hard coded into the four if statements for each wire. Once the wire has been cut, the value of the wire cut is compared to the value of the correct wire to be cut. If the correct wire has been cut, then the puzzle has been solved and the winning screen will be displayed to the player. This information will be transmitted to the Arduino Mega via push buttons pressed by the player. One of the push buttons will control the win signal, and the other controls the failure signal. Obviously this implementation has some flaws, but it circumvents the difficulties our group has been having with the timing of serial communication between Arduinos. If the incorrect wire has been cut, then the wires are reset to get a completely new wire combination. Also, the variable to store the number of errors is incremented. The errors variable and the Boolean variable for determining if the game is over would be sent to the Arduino Mega to adjust the game situation.
 
