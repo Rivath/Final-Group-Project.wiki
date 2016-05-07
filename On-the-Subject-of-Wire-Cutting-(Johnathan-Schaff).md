@@ -97,19 +97,19 @@ For the WireCutting code, we decided on using an integer array containing the in
       Serial.println("Last Blue 3");//Cut Last Blue wire
     }
   }
-  //Situation for no Red wires and the last wire is yellow
-  else if ((wire1 != 'R' & wire2 != 'R' & wire3 != 'R' & wire4 != 'R') & wire4 == 'Y')
-  { 
-      correctWire = 1;
-      Serial.println("First 4");//Cut First Wire
-  }
-  //Covers all other situations
-  else
-  {
-    int blueWireCount = 0;
-    if (wire1 == 'B')
-    {
-      blueWireCount++;
+      //Situation for no Red wires and the last wire is yellow
+      else if ((wire1 != 'R' & wire2 != 'R' & wire3 != 'R' & wire4 != 'R') & wire4 == 'Y')
+      { 
+          correctWire = 1;
+          Serial.println("First 4");//Cut First Wire
+      }
+      //Covers all other situations
+      else
+      {
+        int blueWireCount = 0;
+      if (wire1 == 'B')
+      {
+        blueWireCount++;
     }
 
     if (wire2 == 'B')
