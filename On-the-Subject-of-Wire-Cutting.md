@@ -15,9 +15,10 @@ After some testing, we realized that we could free up several pins for use. Ther
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/3.png)
 Figure(3) Storage Space for WireCutting Program 
 
-![alt tag]()
+![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/4.png)
+Figure(4) Block Diagram for LCD Touch screen
 
-Now that the physical components were setup, the next part to complete was actually programming the puzzle. Essentially, most of the programs running on the touchscreen module have a similar initial start. The modified libraries for the Adafruit_GFX.h, Adafruit_TFTLCD.h, and the Touchscreen.h libraries are all needed for proper communication with the module. After setting up the correct pin configurations for the LCD screen, and the correct pin configurations for receiving and interpreting the touch, the main program actually starts. One of the problems initially with this puzzle was establishing randomness. 
+Now that the physical components were setup, the next part to complete was actually programming the puzzle to work on the touchscreen. Essentially, most of the programs running on the touchscreen module have a similar initial start. The modified libraries for the Adafruit_GFX.h, Adafruit_TFTLCD.h, and the Touchscreen.h libraries are all needed for proper communication with the module. After setting up the correct pin configurations for the LCD screen, and the correct pin configurations for receiving and interpreting the touch, the main program actually starts. The LCD screen uses the 5 of the 6 analog pins for reading, writing, .One of the problems initially with this puzzle was establishing randomness. 
 
 https://programmingelectronics.com/using-random-numbers-with-arduino/
 (Link discusses randomness with Arduino)
