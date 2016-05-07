@@ -104,12 +104,12 @@ For the WireCutting code, we decided on using an integer array containing the in
           Serial.println("First 4");//Cut First Wire
       }
       //Covers all other situations
-      else
-      {
-        int blueWireCount = 0;
-      if (wire1 == 'B')
-      {
-        blueWireCount++;
+    else
+    {
+    int blueWireCount = 0;
+    if (wire1 == 'B')
+    {
+      blueWireCount++;
     }
 
     if (wire2 == 'B')
