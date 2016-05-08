@@ -665,7 +665,7 @@ Now normally there would be two people playing the game one looking at the bomb 
 
 #Added Value
 
-The added value that I had was creating the symbol logic and the game code for both checking the order pressed and if the order pressed was correct. All code associated with generating the symbol images, determining the order, and finally checking the order based on addition array methods were written by myself. While the Hello World example gave me a start all the logic involved to create a working game was created by myself. The only part not entirely mine were the parts that randomly shuffled the arrays allowing me to create a random generated game. 
+The added value that I had was creating the symbol logic and the game code for both checking the order pressed and if the order pressed was correct. All code associated with generating the symbol images, determining the order, and finally checking the order based on addition array methods were written by myself. While the Hello World example gave me a start all the logic involved to create a working game was created by myself. The only part not entirely mine were the parts that randomly shuffled the arrays allowing me to create a random generated game. I also worked with the top portion of the game which consisted of the countdown timer and button and merged the individual game codes into a single working Arduino iso.
 
 #Conclusion
 
