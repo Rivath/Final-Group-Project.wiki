@@ -36,6 +36,9 @@ A link to the full code: [knobCode](https://github.com/Rivath/Final-Group-Projec
 ##Issues
 There were no real problems in developing the 'On the Subject of Knobs' puzzle but there were a couple speed bumps. The first issue was figuring how to turn on the correct lights once a light array was selected without having to create an individuals if-statement for each light. This was solved by plugging the lights in in order on the arduino which allows the ability to loop through a for-loop easily turning on or off each light. Another small snag that occurred in multiple instances was the threshold changes in knob position. The only real way to section of knob position was by setting the thresholds of resistance values the arduino would read as shown in the code above. The problem that would occur is changing from test arduino to final arduino, and then even changing the arduino pin, varied these values drastically. This just created a bit of tedious work resetting the thresholds, but no real issue.
 
+##Added Value
+There were not added libraries to the section so any real game logic here was created by me. To summarize what was added was first the ability to detect which direction the knob was in and respond accordingly. A random sequence of lights is chosen from 20 different possible lights, randomly seeded with time to actually appear random. I made it possible to flip the switch in either direction to accept the input. The program was finally able to compare the input with the expected input and display a result through LEDs and penalize the user if incorrect.
+
 Find a link to a video demonstration below:
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=hkg6uxk4IM4
 " target="_blank"><img src="http://img.youtube.com/vi/hkg6uxk4IM4/0.jpg" 
