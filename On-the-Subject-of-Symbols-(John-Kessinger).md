@@ -10,4 +10,21 @@ Figure(1) LCD Symbol Position
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Bomb-Difusal-Manual/Manual_page_6.PNG)
 Figure(2) The Symbols Page in Our Difusal Manual
 
-In creating the gamecode I started with the Adafruit_RGBLCDShield.h library example "Hello World" which demonstrated some of the basic functions of the shield such as button functionality and how to display variables and strings to various parts of the LCD screen.
+In creating the gamecode I started with the Adafruit_RGBLCDShield.h library example "Hello World" which demonstrated some of the basic functions of the shield such as button functionality and how to display variables and strings to various parts of the LCD screen. (https://github.com/Rivath/Final-Group-Project/tree/master/HelloWorld)
+
+One of the biggest parts of this puzzle is the random choosing of both the columns and then the symbols within the columns. However this brought up the first issue as the Arduino rand() is somewhat lacking and upon further experimentation I decided to try and find some other way to insure randomness.
+
+https://programmingelectronics.com/using-random-numbers-with-arduino/
+(Link discusses randomness with Arduino)
+
+http://stackoverflow.com/questions/32413209/shuffle-an-array-in-arduino-software
+(Actual Solution implemented in code and modified for this problem)
+
+This array shuffling code was modified to fit the puzzle by using an integer array containing the integers from 0 to 5 to represent the columns and then 0 to 6 to represent the symbols within the columns. This ending up having the additional benefit of insuring that when choosing the symbols no symbol from the array would be picked twice as the code would simply select the indexes of the first 4 shuffled integers.
+
+Each symbol has a 4 digit code assigned to it so I created several methods to keep track of what array contained what symbol and used it to call up and create the symbols desired using these methods which can be found in the added value section.
+
+So now I was able to randomly assign and display the symbols I wanted so the next part is was to add as user input by using the buttons already a part of the LCD shield. 
+
+To keep track of the 
+
