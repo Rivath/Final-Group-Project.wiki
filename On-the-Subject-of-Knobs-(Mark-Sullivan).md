@@ -39,7 +39,9 @@ There were no real problems in developing the 'On the Subject of Knobs' puzzle b
 ##Added Value
 There were not added libraries to the section so any real game logic here was created by me. To summarize what was added was first the ability to detect which direction the knob was in and respond accordingly. A random sequence of lights is chosen from 20 different possible lights, randomly seeded with time to actually appear random. I made it possible to flip the switch in either direction to accept the input. The program was finally able to compare the input with the expected input and display a result through LEDs and penalize the user if incorrect.
 
-Find a link to a video demonstration below:
+##Conclusion
+The puzzle turned out just as first intended which is always good. Everything went fairly smooth and when combined with the rest of the puzzles created a genuinely fun game. Along the way there were unforeseen issues that arross but as a team we were able to discuss and solve everything. Combining everything together took the most time and effort but in the end it all worked out. Below is a video demonstration of my side for the puzzle 'On the Subject of Knobs'. 
+
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=hkg6uxk4IM4
 " target="_blank"><img src="http://img.youtube.com/vi/hkg6uxk4IM4/0.jpg" 
 alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
