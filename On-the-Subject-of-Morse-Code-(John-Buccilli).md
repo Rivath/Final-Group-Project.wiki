@@ -352,7 +352,30 @@ As noted before there are 16 different words that can be outputted each with a u
 	  }
 	}
 
-The passwords are entered via the 4 x 4 keypad. The button presses are
+
+The passwords are entered via the 4 x 4 keypad. The button presses are what complete a connection sending a signal to the Arduino and is diagrammed in Figure 3.
+
+Figure 3:
+
+
+![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/hex-keypad-arduino.png)
+
+
+The program uses the '*' to let the user hear the Morse code word with the keypad.getKey() function. The getKey() function allows the user input to be read to the Arudino. They can press the button to hear the word as many times as they need before the time expires. The Morse code word is outputted by the charToMorse() function after the button press. There is a for loop that uses the charAt() fuction with the charToMorse() function to output the letters of the word, then there is a call to the Off() function with a time delay of pause (7/5 of a second).
+
+  	char startPress = keypad.getKey();
+  	if (startPress == '*') { // User presses the '*' key to play the morse code word
+    	toggle = 1;
+    	if (toggle == 1) {
+      	// Loop through the string and get each character one at a time until the end is reached
+      	for (int i = 0; i < MorseCodeWord.length(); i++) {
+        	// Call the subroutine to get the morse code equivalent for this character
+        	CharToMorse(MorseCodeWord.charAt(i));
+        	Off(pause);
+      	}
+      	toggle = 0;
+    	}
+  	}
 
 
 DEMO https://www.youtube.com/watch?v=u-RXUDLn1c0&feature=youtu.be
