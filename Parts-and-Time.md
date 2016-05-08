@@ -15,5 +15,8 @@ Parts
 - LCD Screen
 - Push buttons
 - Breadboards
-- 
+- Switch
+- Potentiometer 
+- Large LED Button
+
 
