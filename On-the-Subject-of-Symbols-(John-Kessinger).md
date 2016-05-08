@@ -12,6 +12,8 @@ Figure(2) The Symbols Page in Our Difusal Manual
 
 In creating the gamecode I started with the Adafruit_RGBLCDShield.h library example "Hello World" which demonstrated some of the basic functions of the shield such as button functionality and how to display variables and strings to various parts of the LCD screen. (https://github.com/Rivath/Final-Group-Project/tree/master/HelloWorld)
 
+#Added Value
+
 One of the biggest parts of this puzzle is the random choosing of both the columns and then the symbols within the columns. However this brought up the first issue as the Arduino rand() funstion is somewhat lacking and upon further experimentation I decided to try and find some other way to insure randomness.
 
 https://programmingelectronics.com/using-random-numbers-with-arduino/
