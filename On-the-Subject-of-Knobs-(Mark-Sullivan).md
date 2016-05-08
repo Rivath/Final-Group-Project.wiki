@@ -10,6 +10,9 @@ This side consists of 3 main components; a potentiometer, LEDs, and a switch. Th
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/IMG_8431.jpg)
 (Stand alone 'On the Subject of Knobs' set up)
 
+![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/knobCircuitDiagram.png)
+('On the Subject of Knobs' circuit diagram)
+
 The potentiometer is the device that looks like a knob on the side. A potentiometer is just a variable resistor that can be used, in our case, to smoothly adjust and read in different values. The potentiometer is supplied power and ground and the middle pin is hooked up to an analog pin on the arduino. The value read in on the arduino can range anywhere from 0 to 1023. We want the user to be able to adjust the knob to understandable positions which was chosen to be left, top-left, up, top-right, and right. Each position will correspond to a range of different values. That means the first step is to determine the thresholds for each position which can be done by turning the knob to the extremes, printing the values to the screen, and recording it. In the code if-statements were used comparing current position and thresholds to find the readable position the knob is in. This values is later used to see if it is the correct position.  
 
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/IMG_8433.jpg)
