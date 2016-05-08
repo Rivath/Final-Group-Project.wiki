@@ -30,7 +30,403 @@ Each symbol has a 4 digit code assigned to it so I created several methods to ke
 
 So now I was able to randomly assign and display the symbols I wanted so the next part is was to add as user input by using the buttons already a part of the LCD shield. 
 
-To keep track of the order in which the buttons were clicked I used the button pressing example from the HelloWorld example to simply say if a button had been clicked or not. I then used a case statement based on the total number of entries to determine the order in which they were pressed by comparing if any of the other buttons had been clicked or not. Once the order was determined it was then compared to the values chosen by the array shuffler that was used to generate the symbols. Since the correct order would be from lowest to highest if the button order was correct then the array index would go from smallest to largest as well and could be checked by comparing the index values and whether they were smaller or greater. In each logic branch if the order pressed and order displayed was a match a series of varaibles would be changed from 0 to 1. If all of these variables added to 4 it indicated the correct order was entered and a "correct" message was displayed on the screen. No additional inputs would be accepted after this point.
+To keep track of the order in which the buttons were clicked I used the button pressing example from the Hello World example to simply say if a button had been clicked or not. I then used a case statement based on the total number of entries to determine the order in which they were pressed by comparing if any of the other buttons had been clicked or not. Once the order was determined it was then compared to the values chosen by the array shuffler that was used to generate the symbols. Since the correct order would be from lowest to highest if the button order was correct then the array index would go from smallest to largest as well and could be checked by comparing the index values and whether they were smaller or greater. In each logic branch if the order pressed and order displayed was a match a series of variables would be changed from 0 to 1. If all of these variables added to 4 it indicated the correct order was entered and a "correct" message was displayed on the screen. No additional inputs would be accepted after this point. 
+
+#The Code in question:
+
+	void symbolCreate_1(int part_1, int part_2, int part_3, int part_4) {
+	  //symbol 1
+	  lcd.setCursor(1, 0);
+	  lcd.write(part_1);
+	  lcd.setCursor(2, 0);
+	  lcd.write(part_2);
+	  lcd.setCursor(1, 1);
+	  lcd.write(part_3);
+	  lcd.setCursor(2, 1);
+	  lcd.write(part_4);
+	}
+
+	void symbolCreate_2(int part_1, int part_2, int part_3, int part_4) {
+	  //symbol 2
+	  lcd.setCursor(5, 0);
+	  lcd.write(part_1);
+	  lcd.setCursor(6, 0);
+	  lcd.write(part_2);
+	  lcd.setCursor(5, 1);
+	  lcd.write(part_3);
+	  lcd.setCursor(6, 1);
+	  lcd.write(part_4);
+	}
+
+	void symbolCreate_3(int part_1, int part_2, int part_3, int part_4) {
+	  //symbol 3
+	  lcd.setCursor(9, 0);
+	  lcd.write(part_1);
+	  lcd.setCursor(10, 0);
+	  lcd.write(part_2);
+	  lcd.setCursor(9, 1);
+	  lcd.write(part_3);
+	  lcd.setCursor(10, 1);
+	  lcd.write(part_4);
+	}
+
+	void symbolCreate_4(int part_1, int part_2, int part_3, int part_4) {
+	  //symbol 4
+	  lcd.setCursor(13, 0);
+	  lcd.write(part_1);
+	  lcd.setCursor(14, 0);
+	  lcd.write(part_2);
+	  lcd.setCursor(13, 1);
+	  lcd.write(part_3);
+	  lcd.setCursor(14, 1);
+	  lcd.write(part_4);
+	}
+
+	void array_1(int symbol) {
+	  switch (symbol) {
+		case 0: // 27
+		  part_1 = 6;
+		  part_2 = 7;
+		  part_3 = 5;
+		  part_4 = 4;
+		  break;
+		case 1: // 3
+		  part_1 = 0;
+		  part_2 = 1;
+		  part_3 = 3;
+		  part_4 = 2;
+		  break;
+		case 2: // 17
+		  part_1 = 0;
+		  part_2 = 1;
+		  part_3 = 5;
+		  part_4 = 7;
+		  break;
+		case 3: // 2
+		  part_1 = 1;
+		  part_2 = 0;
+		  part_3 = 2;
+		  part_4 = 3;
+		  break;
+		case 4: // 9
+		  part_1 = 0;
+		  part_2 = 6;
+		  part_3 = 2;
+		  part_4 = 4;
+		  break;
+		case 5: // 16
+		  part_1 = 5;
+		  part_2 = 7;
+		  part_3 = 2;
+		  part_4 = 3;
+		  break;
+		case 6: // 13
+		  part_1 = 6;
+		  part_2 = 1;
+		  part_3 = 2;
+		  part_4 = 4;
+		  break;
+	  }
+	}
+
+	void array_2(int symbol) {
+	  switch (symbol) {
+		case 0: // 12
+		  part_1 = 0;
+		  part_2 = 6;
+		  part_3 = 4;
+		  part_4 = 3;
+		  break;
+		case 1: // 27
+		  part_1 = 6;
+		  part_2 = 7;
+		  part_3 = 5;
+		  part_4 = 4;
+		  break;
+		case 2: // 13
+		  part_1 = 6;
+		  part_2 = 1;
+		  part_3 = 2;
+		  part_4 = 4;
+		  break;
+		case 3: // 4
+		  part_1 = 1;
+		  part_2 = 0;
+		  part_3 = 3;
+		  part_4 = 2;
+		  break;
+		case 4: // 1
+		  part_1 = 0;
+		  part_2 = 1;
+		  part_3 = 2;
+		  part_4 = 3;
+		  break;
+		case 5: // 16
+		  part_1 = 5;
+		  part_2 = 7;
+		  part_3 = 2;
+		  part_4 = 3;
+		  break;
+		case 6: // 5
+		  part_1 = 2;
+		  part_2 = 3;
+		  part_3 = 0;
+		  part_4 = 1;
+		  break;
+	  }
+	}
+
+	void array_3(int symbol) {
+	  switch (symbol) {
+		case 0: // 18
+		  part_1 = 5;
+		  part_2 = 7;
+		  part_3 = 5;
+		  part_4 = 7;
+		  break;
+		case 1: // 26
+		  part_1 = 5;
+		  part_2 = 7;
+		  part_3 = 4;
+		  part_4 = 4;
+		  break;
+		case 2: // 4
+		  part_1 = 1;
+		  part_2 = 0;
+		  part_3 = 3;
+		  part_4 = 2;
+		  break;
+		case 3: // 7
+		  part_1 = 0;
+		  part_2 = 4;
+		  part_3 = 2;
+		  part_4 = 6;
+		  break;
+		case 4: // 11
+		  part_1 = 5;
+		  part_2 = 1;
+		  part_3 = 2;
+		  part_4 = 7;
+		  break;
+		case 5: // 17
+		  part_1 = 0;
+		  part_2 = 1;
+		  part_3 = 5;
+		  part_4 = 7;
+		  break;
+		case 6: // 1
+		  part_1 = 0;
+		  part_2 = 1;
+		  part_3 = 2;
+		  part_4 = 3;
+		  break;
+	  }
+	}
+
+	void array_4(int symbol) {
+	  switch (symbol) {
+		case 0: // 21
+		  part_1 = 5;
+		  part_2 = 7;
+		  part_3 = 5;
+		  part_4 = 7;
+		  break;
+		case 1: // 6
+		  part_1 = 5;
+		  part_2 = 7;
+		  part_3 = 4;
+		  part_4 = 4;
+		  break;
+		case 2: // 20
+		  part_1 = 1;
+		  part_2 = 0;
+		  part_3 = 3;
+		  part_4 = 2;
+		  break;
+		case 3: // 9
+		  part_1 = 0;
+		  part_2 = 4;
+		  part_3 = 2;
+		  part_4 = 6;
+		  break;
+		case 4: // 7
+		  part_1 = 5;
+		  part_2 = 1;
+		  part_3 = 2;
+		  part_4 = 7;
+		  break;
+		case 5: // 5
+		  part_1 = 0;
+		  part_2 = 1;
+		  part_3 = 5;
+		  part_4 = 7;
+		  break;
+		case 6: // 10
+		  part_1 = 0;
+		  part_2 = 1;
+		  part_3 = 2;
+		  part_4 = 3;
+		  break;
+	  }
+	}
+
+	void array_5(int symbol) {
+	  switch (symbol) {
+		case 0: // 14
+		  part_1 = 6;
+		  part_2 = 6;
+		  part_3 = 4;
+		  part_4 = 4;
+		  break;
+		case 1: // 10
+		  part_1 = 0;
+		  part_2 = 7;
+		  part_3 = 5;
+		  part_4 = 3;
+		  break;
+		case 2: // 20
+		  part_1 = 0;
+		  part_2 = 7;
+		  part_3 = 2;
+		  part_4 = 3;
+		  break;
+		case 3: // 15
+		  part_1 = 4;
+		  part_2 = 4;
+		  part_3 = 6;
+		  part_4 = 6;
+		  break;
+		case 4: // 6
+		  part_1 = 4;
+		  part_2 = 1;
+		  part_3 = 6;
+		  part_4 = 3;
+		  break;
+		case 5: // 24
+		  part_1 = 4;
+		  part_2 = 5;
+		  part_3 = 6;
+		  part_4 = 5;
+		  break;
+		case 6: // 8
+		  part_1 = 6;
+		  part_2 = 1;
+		  part_3 = 4;
+		  part_4 = 3;
+		  break;
+	  }
+	}
+
+	void array_6(int symbol) {
+	  switch (symbol) {
+		case 0: // 21
+		  part_1 = 0;
+		  part_2 = 1;
+		  part_3 = 2;
+		  part_4 = 7;
+		  break;
+		case 1: // 12
+		  part_1 = 0;
+		  part_2 = 6;
+		  part_3 = 4;
+		  part_4 = 3;
+		  break;
+		case 2: // 22
+		  part_1 = 0;
+		  part_2 = 1;
+		  part_3 = 5;
+		  part_4 = 3;
+		  break;
+		case 3: // 23
+		  part_1 = 5;
+		  part_2 = 1;
+		  part_3 = 2;
+		  part_4 = 3;
+		  break;
+		case 4: // 14
+		  part_1 = 6;
+		  part_2 = 6;
+		  part_3 = 4;
+		  part_4 = 4;
+		  break;
+		case 5: // 19
+		  part_1 = 7;
+		  part_2 = 5;
+		  part_3 = 7;
+		  part_4 = 5;
+		  break;
+		case 6: // 25
+		  part_1 = 6;
+		  part_2 = 6;
+		  part_3 = 5;
+		  part_4 = 7;
+		  break;
+	  }
+	}
+
+	and then within the setup() method:
+
+	//this part assigns the correct parts needed to create the symbols selected
+	if (symbolArray == 0) {
+	array_1(symbol_1);
+	symbolCreate_1(part_1, part_2, part_3, part_4);
+	array_1(symbol_2);
+	symbolCreate_2(part_1, part_2, part_3, part_4);
+	array_1(symbol_3);
+	symbolCreate_3(part_1, part_2, part_3, part_4);
+	array_1(symbol_4);
+	symbolCreate_4(part_1, part_2, part_3, part_4);
+	}
+	if (symbolArray == 1) {
+	array_2(symbol_1);
+	symbolCreate_1(part_1, part_2, part_3, part_4);
+	array_2(symbol_2);
+	symbolCreate_2(part_1, part_2, part_3, part_4);
+	array_2(symbol_3);
+	symbolCreate_3(part_1, part_2, part_3, part_4);
+	array_2(symbol_4);
+	symbolCreate_4(part_1, part_2, part_3, part_4);
+	}
+	if (symbolArray == 2) {
+	array_3(symbol_1);
+	symbolCreate_1(part_1, part_2, part_3, part_4);
+	array_3(symbol_2);
+	symbolCreate_2(part_1, part_2, part_3, part_4);
+	array_3(symbol_3);
+	symbolCreate_3(part_1, part_2, part_3, part_4);
+	array_3(symbol_4);
+	symbolCreate_4(part_1, part_2, part_3, part_4);
+	}
+	if (symbolArray == 3) {
+	array_4(symbol_1);
+	symbolCreate_1(part_1, part_2, part_3, part_4);
+	array_4(symbol_2);
+	symbolCreate_2(part_1, part_2, part_3, part_4);
+	array_4(symbol_3);
+	symbolCreate_3(part_1, part_2, part_3, part_4);
+	array_4(symbol_4);
+	symbolCreate_4(part_1, part_2, part_3, part_4);
+	}
+	if (symbolArray == 4) {
+	array_5(symbol_1);
+	symbolCreate_1(part_1, part_2, part_3, part_4);
+	array_5(symbol_2);
+	symbolCreate_2(part_1, part_2, part_3, part_4);
+	array_5(symbol_3);
+	symbolCreate_3(part_1, part_2, part_3, part_4);
+	array_5(symbol_4);
+	symbolCreate_4(part_1, part_2, part_3, part_4);
+	}
+	if (symbolArray == 5) {
+	array_6(symbol_1);
+	symbolCreate_1(part_1, part_2, part_3, part_4);
+	array_6(symbol_2);
+	symbolCreate_2(part_1, part_2, part_3, part_4);
+	array_6(symbol_3);
+	symbolCreate_3(part_1, part_2, part_3, part_4);
+	array_6(symbol_4);
+	symbolCreate_4(part_1, part_2, part_3, part_4);
+	}
 
 #Added Value
 
