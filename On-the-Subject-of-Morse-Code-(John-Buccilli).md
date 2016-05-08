@@ -5,12 +5,13 @@ Figure 1:
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/morse_code.png)
 
 
+There are 3 functions that use tone() and noTone(): MorseDot(), MorseDash(), and Off(). MorseDot() and MorseDash() use the tone function and set global variables of dotLen, dashLen, and note. Off() calls for an integer for the amount of time the speaker will not produce sound. The note variable is set at 1200, dotLen to 200 (1/5 of a second), dashLen to 5 times dotLen (1 second), and pause to 7 times dotLen (7/5 of a second). The time delay for the Off() function is set to 200 or dotLen in charToMorse(). Pause is used between letters so the user can discern the outputted letters from each other. These values were found with trial and error to what sounded the clearest through the 8 ohm speaker.
 
-The Figure 1 shows how to decode Morse code into English letters. This was used to make the the function charToMorse(). This is a void method that calls for a char value. That char value is the variable that is inputted into the switch statement. Each letter is it's own case.
+The Figure 1 shows how to decode Morse code into English letters. This was used to make the the function charToMorse(). This is a void method that calls for a char value. That char value is the variable that is inputted into the switch statement. Each letter is it's own case and calls MorseDot(), Off(), and/or MorseDash() to create the appropriate output defined in Figure 1.
 
 	// Character Conversion to Morse Code
 	void CharToMorse(char letter) {
-	  // Take the passed character and use a switch case to find the morse code for that character
+	  // Take the passed char and uses a case statement give the Morse code value for that character
 	  switch (letter) {
 
 		case 'a':
