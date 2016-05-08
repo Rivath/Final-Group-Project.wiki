@@ -261,9 +261,92 @@ The Figure 1 shows how to decode Morse code into English letters. This was used 
 	  }
 	}
 
+As noted before there are 16 different words that can be outputted each with a unique password. In the program there are 2 global string variables: MorseCodeWord and password. These values are null or empty by default and are set by the randWord() function. randWord() is a void method that calls for an integer value. That value is entered into another switch, and each case sets the different values for MorseCodeWord and password.
 
+	void randWord(int randNum) {
+	  switch (randNum) {
 
+		case 0:
+		  MorseCodeWord = "ibex";
+		  password = "5D21";
+		  break;
 
+		case 1:
+		  MorseCodeWord = "kale";
+		  password = "06AC";
+		  break;
+
+		case 2:
+		  MorseCodeWord = "evil";
+		  password = "9280";
+		  break;
+
+		case 3:
+		  MorseCodeWord = "doom";
+		  password = "7B91";
+		  break;
+
+		case 4:
+		  MorseCodeWord = "coal";
+		  password = "A86B";
+		  break;
+
+		case 5:
+		  MorseCodeWord = "mark";
+		  password = "1009";
+		  break;
+
+		case 6:
+		  MorseCodeWord = "chew";
+		  password = "4DB0";
+		  break;
+
+		case 7:
+		  MorseCodeWord = "john";
+		  password = "6CB5";
+		  break;
+
+		case 8:
+		  MorseCodeWord = "bang";
+		  password = "DAC3";
+		  break;
+
+		case 9:
+		  MorseCodeWord = "tock";
+		  password = "350D";
+		  break;
+
+		case 10:
+		  MorseCodeWord = "tick";
+		  password = "86A7";
+		  break;
+
+		case 11:
+		  MorseCodeWord = "boom";
+		  password = "C4B2";
+		  break;
+
+		case 12:
+		  MorseCodeWord = "time";
+		  password = "230A";
+		  break;
+
+		case 13:
+		  MorseCodeWord = "wire";
+		  password = "61D1";
+		  break;
+
+		case 14:
+		  MorseCodeWord = "bomb";
+		  password = "B392";
+		  break;
+
+		case 15:
+		  MorseCodeWord = "done";
+		  password = "9C14";
+		  break;
+	  }
+	}
 
 
 
