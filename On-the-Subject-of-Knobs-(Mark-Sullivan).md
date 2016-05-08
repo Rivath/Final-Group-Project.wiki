@@ -120,9 +120,9 @@ As stated before there are ways to receive a strike on the side. If the knob is 
   `}`
   `else {`
     `Serial.println("Right");`
-    `knobPosition = 4;`
-  `}`
-`}`
+    knobPosition = 4;`
+  }
+}`
 
 ##Issues
 There were no real problems in developing the 'On the Subject of Knobs' puzzle but there were a couple speed bumps. The first issue was figuring how to turn on the correct lights once a light array was selected without having to create an individuals if-statement for each light. This was solved by plugging the lights in in order on the arduino which allows the ability to loop through a for-loop easily turning on or off each light. Another small snag that occurred in multiple instances was the threshold changes in knob position. The only real way to section of knob position was by setting the thresholds of resistance values the arduino would read as shown in the code above. The problem that would occur is changing from test arduino to final arduino, and then even changing the arduino pin, varied these values drastically. This just created a bit of tedious work resetting the thresholds, but no real issue.
