@@ -32,7 +32,7 @@ So now I was able to randomly assign and display the symbols I wanted so the nex
 
 To keep track of the order in which the buttons were clicked I used the button pressing example from the Hello World example to simply say if a button had been clicked or not. I then used a case statement based on the total number of entries to determine the order in which they were pressed by comparing if any of the other buttons had been clicked or not. Once the order was determined it was then compared to the values chosen by the array shuffler that was used to generate the symbols. Since the correct order would be from lowest to highest if the button order was correct then the array index would go from smallest to largest as well and could be checked by comparing the index values and whether they were smaller or greater. In each logic branch if the order pressed and order displayed was a match a series of variables would be changed from 0 to 1. If all of these variables added to 4 it indicated the correct order was entered and a "correct" message was displayed on the screen. No additional inputs would be accepted after this point. 
 
-#The Code in question:
+#The Code in Question:
 
 	void symbolCreate_1(int part_1, int part_2, int part_3, int part_4) {
 	  //symbol 1
@@ -427,6 +427,10 @@ To keep track of the order in which the buttons were clicked I used the button p
 	array_6(symbol_4);
 	symbolCreate_4(part_1, part_2, part_3, part_4);
 	}
+
+#How it Works
+
+
 
 #Added Value
 
