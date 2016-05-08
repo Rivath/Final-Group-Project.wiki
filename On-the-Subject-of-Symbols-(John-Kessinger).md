@@ -2,15 +2,22 @@
 
 Another staple of the game Keep Talking and Nobody Explodes is the symbol module. In the actual game the symbols would be projected directly onto 4 buttons which would recede when pressed. In the manual players would have 6 arrays of 7 symbols with repetitions for a total of 27 different symbols. Only one of the arrays contains all 4 symbols and so they should be pressed based on the order their symbols appear from top to bottom within that column. 
 
-For our variation of it I used the Adafruit 16x2 Character Display LCD Shield (https://www.adafruit.com/product/772) to display the symbols. Like the virtual version 4 symbols were generated but because the LCD could only store 8 custom characters symbols were created by combining 4 LCD segments into one with the spacing as shown below:
+For our variation of it we used the Adafruit 16x2 Character Display LCD Shield (https://www.adafruit.com/product/772) to display the symbols which used the MCP23017 i2c 16 input/output port expander to control the LED components of the screen. 
+
+![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/PCB.PNG)  
+Figure (1) Eagle PCB Diagram of LCD Shield
+
+Chip Datasheet: https://www.adafruit.com/datasheets/mcp23017.pdf 
+
+Like the virtual version 4 symbols were generated but because the LCD could only store 8 custom characters symbols were created by combining 4 LCD segments into one with the spacing as shown below:
 
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/lcd.PNG)  
-Figure(1) LCD Symbol Position
+Figure (2) LCD Symbol Position
 
 8 custom characters were created in a way that they would connect together or otherwise show describable shapes. The 27 character I created then were imposed on the actual game manual symbols to create the desired list of arrays which would be constructed in separate functions within the game code.
 
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Bomb-Difusal-Manual/Manual_page_6.PNG)
-Figure(2) The Symbols Page in Our Difusal Manual
+Figure (3) The Symbols Page in Our Difusal Manual
 
 #Creating the Game
 
@@ -653,7 +660,7 @@ To keep track of the order in which the buttons were clicked I used the button p
 #Demonstration:
  (https://www.youtube.com/watch?v=XvvG4DbrLbs&feature=youtu.be)
 
-Now normally there would be two people playing the game one looking at the bomb and one looking at the list so it would take longer to solve than how I demonstrated. At this point I had played the game so many times that I had created short names that I have come up with for the symbols shape such as "railroad tracks" or "lowercase d sorta of". This would be the sort of thing people would have to say to describe these particular symbols. The way the manual page list was constructed was in such a way that each symbol could be easily distinguished from another in each row and that no row contained the 4 same possible combination of symbols. Therefore giving me many possible combinations that are generated in such a way that the chance of getting a certain combination twice in a row was unlikely making this puzzle possibly the highest level of difficulty of all the project's puzzles.
+Now normally there would be two people playing the game one looking at the bomb and one looking at the list so it would take longer to solve than how I demonstrated. At this point I had played the game so many times that I had created short names that I have come up with for the symbols shape such as "railroad tracks" or "lowercase d sorta of". This would be the sort of thing people would have to say to describe these particular symbols. The way the manual page list was constructed was in such a way that each symbol could be easily distinguished from another in each row and that no row contained the 4 same possible combination of symbols therefore giving me many possible combinations that are generated in such a way that the chance of getting a certain combination twice in a row was unlikely. Out of all the puzzles this one had the highest level of difficulty.
 
 
 #Added Value
@@ -661,4 +668,5 @@ Now normally there would be two people playing the game one looking at the bomb 
 The added value that I had was creating the symbol logic and the game code for both checking the order pressed and if the order pressed was correct. All code associated with generating the symbol images, determining the order, and finally checking the order based on addition array methods were written by myself. While the Hello World example gave me a start all the logic involved to create a working game was created by myself. The only part not entirely mine were the parts that randomly shuffled the arrays allowing me to create a random generated game. 
 
 #Conclusion
+
 I have used this IC2 communicating LCD screen in every ECE 387 Project. The initial reason I wanted to work with this screen was so that I could give my code a monitor to project on demonstrating my own ideas of how to control and create embedded systems. The most challenging part that I had in this group project was definitely taking our individual games and combining them so that a single micro controller could manage every device in the most efficient manor so that our timed game ran smoothly. I am very happy that the game we imagined at the very beginning of the semester and the final version were very similar to each other. I only wished that I had chosen to start with the Arduino Mega sooner as we could have incorporated additional functions like levels of difficulty, a high score list, or different types of puzzles done on the same devices. We only realized towards the end of the semester that the limitation of memory on the Arduino Uno pretty much made the Mega our only option to run the game smoothly. We do plan to further improve this game prototype among ourselves with the hopes of showing the perfected version to the creators of the game on which it is based. 
