@@ -14,9 +14,12 @@ Figure(2) The Symbols Page in Our Difusal Manual
 
 #Creating the Game
 
+![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/20160508_142638.jpg)  
+Figure(3) How the Game Looks
+
 In creating the gamecode I started with the Adafruit_RGBLCDShield.h library example "Hello World" which demonstrated some of the basic functions of the shield such as button functionality and how to display variables and strings to various parts of the LCD screen. (https://github.com/Rivath/Final-Group-Project/tree/master/HelloWorld)
 
-One of the biggest parts of this puzzle is the random choosing of both the columns and then the symbols within the columns. However this brought up the first issue as the Arduino rand() funstion is somewhat lacking and upon further experimentation I decided to try and find some other way to insure randomness.
+One of the biggest parts of this puzzle is the random choosing of both the columns and then the symbols within the columns. However this brought up the first issue as the Arduino rand() function is somewhat lacking and upon further experimentation I decided to try and find some other way to insure randomness.
 
 https://programmingelectronics.com/using-random-numbers-with-arduino/
 (Link discusses randomness with Arduino)
@@ -30,7 +33,7 @@ Each symbol has a 4 digit code assigned to it so I created several methods to ke
 
 So now I was able to randomly assign and display the symbols I wanted so the next part is was to add as user input by using the buttons already a part of the LCD shield. 
 
-To keep track of the order in which the buttons were clicked I used the button pressing example from the Hello World example to simply say if a button had been clicked or not. I then used a case statement based on the total number of entries to determine the order in which they were pressed by comparing if any of the other buttons had been clicked or not. Once the order was determined it was then compared to the values chosen by the array shuffler that was used to generate the symbols. Since the correct order would be from lowest to highest if the button order was correct then the array index would go from smallest to largest as well and could be checked by comparing the index values and whether they were smaller or greater. In each logic branch if the order pressed and order displayed was a match a series of variables would be changed from 0 to 1. If all of these variables added to 4 it indicated the correct order was entered and a "correct" message was displayed on the screen. No additional inputs would be accepted after this point. 
+To keep track of the order in which the buttons were clicked I used the button pressing example from the Hello World example to simply say if a button had been clicked or not. I then used a case statement based on the total number of entries to determine the order in which they were pressed by comparing if any of the other buttons had been clicked or not. Once the order was determined and recorded as a variable it was compared to the values chosen by the array shuffler that was used to generate the symbols. Since the correct order would be from lowest to highest if the button order was correct then the array index would go from smallest to largest as well and could be checked by comparing the index values and whether they were smaller or greater. In each logic branch if the order pressed and order displayed was a match a series of variables would be changed from 0 to 1. If all of these variables added to 4 it indicated the correct order was entered and a "correct" message was displayed on the screen. No additional inputs would be accepted after this point. 
 
 #The Code in Question:
 
@@ -364,6 +367,224 @@ To keep track of the order in which the buttons were clicked I used the button p
 	  }
 	}
 
+	void orderPressed (int countSum, int countLeft, int countUp, int countRight) {
+	  switch (countSum) {
+		case 1:
+		  if (countLeft == 1) {
+			order_1 = 1;
+		  }
+		  else if (countUp == 1) {
+			order_1 = 2;
+		  }
+		  else if (countRight == 1) {
+			order_1 = 3;
+		  }
+		  else {
+			order_1 = 4;
+		  }
+		  break;
+		case 2:
+		  if (order_1 != 1 && countLeft == 1) {
+			order_2 = 1;
+		  }
+		  else if (order_1 != 2 && countUp == 1) {
+			order_2 = 2;
+		  }
+		  else if (order_1 != 3 && countRight == 1) {
+			order_2 = 3;
+		  }
+		  else {
+			order_2 = 4;
+		  }
+		  break;
+		case 3:
+		  if (order_1 != 1 && order_2 != 1 && countLeft == 1) {
+			order_3 = 1;
+		  }
+		  else if (order_1 != 2 && order_2 != 2 && countUp == 1) {
+			order_3 = 2;
+		  }
+		  else if (order_1 != 3 && order_2 != 3 && countRight == 1) {
+			order_3 = 3;
+		  }
+		  else {
+			order_3 = 4;
+		  }
+		  break;
+		case 4:
+		  if (order_1 != 1 && order_2 != 1 && order_3 != 1 && countLeft == 1) {
+			order_4 = 1;
+		  }
+		  else if (order_1 != 2 && order_2 != 2 && order_3 != 2 && countUp == 1) {
+			order_4 = 2;
+		  }
+		  else if (order_1 != 3 && order_2 != 3 && order_4 != 3 && countRight == 1) {
+			order_4 = 3;
+		  }
+		  else {
+			order_4 = 4;
+		  }
+		  break;
+	  }
+	}
+
+	void winCon (int order_1, int order_2, int order_3, int order_4, int symbol_1, int symbol_2, int symbol_3, int symbol_4) {
+	  switch (order_1) {
+		case 1:
+		  if (symbol_1 < symbol_2 && symbol_1 < symbol_3  && symbol_1 < symbol_4) {
+			correct_1 = 1;
+		  }
+		  break;
+		case 2:
+		  if (symbol_2 < symbol_1 && symbol_2 < symbol_3  && symbol_2 < symbol_4) {
+			correct_1 = 1;
+		  }
+		  break;
+		case 3:
+		  if (symbol_3 < symbol_1 && symbol_3 < symbol_2  && symbol_3 < symbol_4) {
+			correct_1 = 1;
+		  }
+		  break;
+		case 4:
+		  if (symbol_4 < symbol_1 && symbol_4 < symbol_2  && symbol_4 < symbol_3) {
+			correct_1 = 1;
+		  }
+		  break;
+	  }
+
+	  switch (order_2) {
+		case 1:
+		  if (order_1 == 2 && symbol_1 < symbol_3 && symbol_1 < symbol_4) {
+			correct_2 = 1;
+		  }
+		  if (order_1 == 3 && symbol_1 < symbol_2 && symbol_1 < symbol_4) {
+			correct_2 = 1;
+		  }
+		  if (order_1 == 4 && symbol_1 < symbol_2 && symbol_1 < symbol_3) {
+			correct_2 = 1;
+		  }
+		  break;
+		case 2:
+		  if (order_1 == 1 && symbol_2 < symbol_3 && symbol_2 < symbol_4) {
+			correct_2 = 1;
+		  }
+		  if (order_1 == 3 && symbol_2 < symbol_1 && symbol_2 < symbol_4) {
+			correct_2 = 1;
+		  }
+		  if (order_1 == 4 && symbol_2 < symbol_1 && symbol_2 < symbol_3) {
+			correct_2 = 1;
+		  }
+		  break;
+		case 3:
+		  if (order_1 == 1 && symbol_3 < symbol_2 && symbol_3 < symbol_4) {
+			correct_2 = 1;
+		  }
+		  if (order_1 == 2 && symbol_3 < symbol_1 && symbol_3 < symbol_4) {
+			correct_2 = 1;
+		  }
+		  if (order_1 == 4 && symbol_3 < symbol_1 && symbol_3 < symbol_2) {
+			correct_2 = 1;
+		  }
+		  break;
+		case 4:
+		  if (order_1 == 1 && symbol_4 < symbol_2 && symbol_4 < symbol_3) {
+			correct_2 = 1;
+		  }
+		  if (order_1 == 2 && symbol_4 < symbol_1 && symbol_4 < symbol_3) {
+			correct_2 = 1;
+		  }
+		  if (order_1 == 3 && symbol_4 < symbol_1 && symbol_4 < symbol_2) {
+			correct_2 = 1;
+		  }
+		  break;
+	  }
+
+	  switch (order_3) {
+		case 1:
+		  if (order_4 == 2 && symbol_1 > symbol_3 && symbol_1 > symbol_4) {
+			correct_3 = 1;
+		  }
+		  if (order_4 == 3 && symbol_1 > symbol_2 && symbol_1 > symbol_4) {
+			correct_3 = 1;
+		  }
+		  if (order_4 == 4 && symbol_1 > symbol_2 && symbol_1 > symbol_3) {
+			correct_3 = 1;
+		  }
+		  break;
+		case 2:
+		  if (order_4 == 1 && symbol_2 > symbol_3 && symbol_2 > symbol_4) {
+			correct_3 = 1;
+		  }
+		  if (order_4 == 3 && symbol_2 > symbol_1 && symbol_2 > symbol_4) {
+			correct_3 = 1;
+		  }
+		  if (order_4 == 4 && symbol_2 > symbol_1 && symbol_2 > symbol_3) {
+			correct_3 = 1;
+		  }
+		  break;
+		case 3:
+		  if (order_4 == 1 && symbol_3 > symbol_2 && symbol_3 > symbol_4) {
+			correct_3 = 1;
+		  }
+		  if (order_4 == 2 && symbol_3 > symbol_1 && symbol_3 > symbol_4) {
+			correct_3 = 1;
+		  }
+		  if (order_4 == 4 && symbol_3 > symbol_1 && symbol_3 > symbol_2) {
+			correct_3 = 1;
+		  }
+		  break;
+		case 4:
+		  if (order_4 == 1 && symbol_4 > symbol_2 && symbol_4 > symbol_3) {
+			correct_3 = 1;
+		  }
+		  if (order_4 == 2 && symbol_4 > symbol_1 && symbol_4 > symbol_3) {
+			correct_3 = 1;
+		  }
+		  if (order_4 == 3 && symbol_4 > symbol_1 && symbol_4 > symbol_2) {
+			correct_3 = 1;
+		  }
+		  break;
+	  }
+	  switch (order_4) {
+		case 1:
+		  if (symbol_1 > symbol_2 && symbol_1 > symbol_3  && symbol_1 > symbol_4) {
+			correct_4 = 1;
+		  }
+		  break;
+		case 2:
+		  if (symbol_2 > symbol_1 && symbol_2 > symbol_3  && symbol_2 > symbol_4) {
+			correct_4 = 1;
+		  }
+		  break;
+		case 3:
+		  if (symbol_3 > symbol_1 && symbol_3 > symbol_2  && symbol_3 > symbol_4) {
+			correct_4 = 1;
+		  }
+		  break;
+		case 4:
+		  if (symbol_4 > symbol_1 && symbol_4 > symbol_2  && symbol_4 > symbol_3) {
+			correct_4 = 1;
+		  }
+		  break;
+	  }
+	  if (correct_1 == 1 && correct_2 == 1 && correct_3 == 1 && correct_4 == 1) {
+		correctAll = 1;
+	  }
+	  else {
+		countLeft = 0;
+		countUp = 0;
+		countRight = 0;
+		countDown = 0;
+		countSum = 0;
+		order_1 = 0;
+		order_2 = 0;
+		order_3 = 0;
+		order_4 = 0;
+		orderPressed(countSum, countLeft, countUp, countRight);
+		errorCountSymbols = 1;
+	  }
+	}
+
 	and then within the setup() method:
 
 	//this part assigns the correct parts needed to create the symbols selected
@@ -428,13 +649,16 @@ To keep track of the order in which the buttons were clicked I used the button p
 	symbolCreate_4(part_1, part_2, part_3, part_4);
 	}
 
-#How it Works
 
+#Demonstration:
+ (https://www.youtube.com/watch?v=XvvG4DbrLbs&feature=youtu.be)
+
+Now normally there would be two people playing the game one looking at the bomb and one looking at the list so it would take longer to solve than how I demonstrated. At this point I had played the game so many times that I had created short names that I have come up with for the symbols shape such as "railroad tracks" or "lowercase d sorta of". This would be the sort of thing people would have to say to describe these particular symbols. The way the manual page list was constructed was in such a way that each symbol could be easily distinguished from another in each row and that no row contained the 4 same possible combination of symbols. Therefore giving me many possible combinations that are generated in such a way that the chance of getting a certain combination twice in a row was unlikely making this puzzle possibly the highest level of difficulty of all the project's puzzles.
 
 
 #Added Value
 
-The added value that I had was creating the symbol logic and the game code for both checking the order pressed and if the order pressed was correct. All code associated with generating the symbol images, determining the order, and finally checking the order based on addition array methods was written by myself. While the Hello World example gave me a start all the logic involved was created by myself. The only part not entirely mine were the parts that randomly shuffled the arrays allowing me to create a random generated game. 
+The added value that I had was creating the symbol logic and the game code for both checking the order pressed and if the order pressed was correct. All code associated with generating the symbol images, determining the order, and finally checking the order based on addition array methods were written by myself. While the Hello World example gave me a start all the logic involved to create a working game was created by myself. The only part not entirely mine were the parts that randomly shuffled the arrays allowing me to create a random generated game. 
 
 #Conclusion
-The majority of this puzzle was not implementing or controlling the embedded system but more coding oriented.
+I have used this IC2 communicating LCD screen in every ECE 387 Project. The initial reason I wanted to work with this screen was so that I could give my code a monitor to project on demonstrating my own ideas of how to control and create embedded systems. The most challenging part that I had in this group project was definitely taking our individual games and combining them so that a single micro controller could manage every device in the most efficient manor so that our timed game ran smoothly. I am very happy that the game we imagined at the very beginning of the semester and the final version were very similar to each other. I only wished that I had chosen to start with the Arduino Mega sooner as we could have incorporated additional functions like levels of difficulty, a high score list, or different types of puzzles done on the same devices. We only realized towards the end of the semester that the limitation of memory on the Arduino Uno pretty much made the Mega our only option to run the game smoothly. We do plan to further improve this game prototype among ourselves with the hopes of showing the perfected version to the creators of the game on which it is based. 
