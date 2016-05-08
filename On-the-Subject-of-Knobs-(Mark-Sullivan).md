@@ -31,6 +31,102 @@ The final piece of the device is a simple switch. The switches function in the g
 
 As stated before there are ways to receive a strike on the side. If the knob is not in the correct position corresponding to the lights when the switch is flipped, the error count will be incremented. There is only one correct position of the knob so it is important to make sure the knob is correct before flipping the switch. If the knob is at the correct position then, as stated before, all the lights will light up. The lights will remain this way until the end of the game.
 
+
+## The Code
+
+`int initialize = 0;`
+`int needPosition;//1 of 5 direction randomly calculated originally`
+`int knobPosition;//1 of 5 directions calculated each loop`
+`int knobPositionRead;//value read`
+`int switchPosition;//current position of switch`
+`int startingSwitchPosition;//initial position of switch`
+`int positionIndex;`
+`int thresh1 = 131;`
+`int thresh2 = 336;`
+`int thresh3 = 495;`
+`int thresh4 = 721;`
+`boolean KnobsSidePassed = false;`
+`String lightsArray[20] = {"10001100", "01010010", "01001010", "01100001",`
+                          `"00010101", "00001011", "11000100", "10000101",`
+                          `"00000111", "01000110", "11010000", "01100010",`
+                          `"00101100", "10100100", "00100110", "01100100",`
+                          `"00010110", "01000101", "10100001", "10101000"`
+                         `};`
+`void setup() {`
+  `Serial.begin(9600);`
+  `pinMode(2, OUTPUT);`
+  `pinMode(3, OUTPUT);`
+  `pinMode(4, OUTPUT);`
+  `pinMode(5, OUTPUT);`
+  `pinMode(6, OUTPUT);`
+  `pinMode(7, OUTPUT);`
+  `pinMode(8, OUTPUT);`
+  `pinMode(9, OUTPUT);`
+
+  `randomSeed(analogRead(0));`
+  `needPosition = random(0, 4);`
+  `positionIndex = random(0, 4);`
+  `startingSwitchPosition = digitalRead(13);`
+  
+  `for (int i = 0; i < 8; i++) {`
+    `if (lightsArray[needPosition * 4 + positionIndex].charAt(i) == '1') {`
+      `digitalWrite(i + 2, HIGH);`
+    `}`
+    `else`
+      `digitalWrite(i + 2, LOW);`
+  `}`
+
+`}`
+
+`void loop() {`
+  `knobPositionRead = analogRead(0);`
+  `switchPosition = digitalRead(13);`
+  
+  `if (switchPosition != startingSwitchPosition) {`
+    `startingSwitchPosition = !startingSwitchPosition;`
+    `winConKnob(knobPositionRead);`
+    `if (knobPosition == needPosition) {`
+      `Serial.println("PASSSSSSSSSS");`
+      `for (int i = 0; i < 8; i++){ //turn on all LEDS`
+      `KnobsSidePassed = true;`
+        `digitalWrite(i + 2, HIGH);`
+      `//player passed`
+      `}`
+    `}`
+    `else {`
+      `Serial.println("FAILLLLLLLLL");`
+      `errorCount++;`
+      `//player failed`
+    `}`
+  `}`
+`}`
+
+`void winConKnob(int knobPositionRead) {`
+  `if (knobPositionRead <= thresh1) {`
+    `Serial.println("Left");`
+    `knobPosition = 0;`
+  `}`
+  `else if (knobPositionRead >= thresh1 && knobPositionRead <= thresh2) {`
+    `Serial.println("Half Left");`
+    `knobPosition = 1;`
+  `}`
+  `else if (knobPositionRead >= thresh2 && knobPositionRead <= thresh3) {`
+    `Serial.println("Up");`
+    `knobPosition = 2;`
+  `}`
+  `else if (knobPositionRead >= thresh3 && knobPositionRead <= thresh4) {`
+    `Serial.println("Half Right");`
+    `knobPosition = 3;`
+  `}`
+  `else {`
+    `Serial.println("Right");`
+    `knobPosition = 4;`
+  `}`
+`}`
+
+##Issues
+There were no real problems in developing the 'On the Subject of Knobs' puzzle but there were a couple speed bumps. The first issue was figuring how to turn on the correct lights once a light array was selected without having to create an individuals if-statement for each light. This was solved by plugging the lights in in order on the arduino which allows the ability to loop through a for-loop easily turning on or off each light. Another small snag that occurred in multiple instances was the threshold changes in knob position. The only real way to section of knob position was by setting the thresholds of resistance values the arduino would read as shown in the code above. The problem that would occur is changing from test arduino to final arduino, and then even changing the arduino pin, varied these values drastically. This just created a bit of tedious work resetting the thresholds, but no real issue.
+
 Find a link to a video demonstration below:
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=hkg6uxk4IM4
 " target="_blank"><img src="http://img.youtube.com/vi/hkg6uxk4IM4/0.jpg" 
