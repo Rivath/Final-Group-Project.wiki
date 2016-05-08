@@ -22,7 +22,7 @@ Figure(3) Storage Space for WireCutting Program
 
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/4.png)
 
-Figure(4) Block Diagram for LCD Touch screen
+###Figure(4) Block Diagram for LCD Touch screen
 
 # Game Logic and Code
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/5.PNG)
