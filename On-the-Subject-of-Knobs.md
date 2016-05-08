@@ -17,7 +17,7 @@ Next on the arudino is a 10 light array of LEDs, 8 of which are used. Each light
 The final piece of the device is a simple switch. The switches function in the game is to allow the user to submit their answer. If the user flips the switch to the opposite position it currently is, the win condition will be checked. This works from either starting position, just flipping the switch to a new position will accept the answer.The switch is simply connected between power and ground and one pin to an arduino digital pin. The switch will either allow current to flow or it will not. When the arduino reads the digital pin it will either see 1 or 0. When the program is started the original position of the switch is recorded. Then on every loop the pin is re-read and if the position is not the same it goes and checks the win position. At the same time it will reset the original switch position to the new position.
 
 
-This part talks about the win and loss condition.
+As stated before there are ways to receive a strike on the side. If the knob is not in the correct position corresponding to the lights when the switch is flipped, the error count will be incremented. There is only one correct position of the knob so it is important to make sure the knob is correct before flipping the switch. If the knob is at the correct position then, as stated before, all the lights will light up. The lights will remain this way until the end of the game.
 
 Find a link to a video demonstration below:
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=hkg6uxk4IM4
