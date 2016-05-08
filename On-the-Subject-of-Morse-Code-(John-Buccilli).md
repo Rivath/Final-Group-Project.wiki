@@ -377,5 +377,51 @@ The program uses the '*' to let the user hear the Morse code word with the keypa
     	}
   	}
 
+The same getKey() function allows for the '#' key to act as the indicator key that the user is ready to attempt the password. Once the key is read another getKey() is called from the keypad.h header file. Then the waitForKey() function is used to signal that it is waiting for user input before it continues to the next instruction. There is a short delay put between to separate key entries. These entries are then saved to a char array named combo[]. After 4 key inputs are registered there is a for loop that compares the combo entered abd the set password. Each correct adds to a counter. If the counter is equal to 4 the speaker will output 5 mOrseDot() sounds and winMorse is set to 1, else the error count is incremented and the clock moves faster.
 
-DEMO https://www.youtube.com/watch?v=u-RXUDLn1c0&feature=youtu.be
+
+
+	  if (startPress == '#')  { // user presses the '#' key to signal that they are about to enter a password attempt
+  	  char key = keypad.getKey(); // temp variable for user input
+
+  	  //Key 1 of the password
+  	  key = keypad.waitForKey();
+  	  delay(dotLen);
+  	  combo[0] = key;
+
+  	 //Key 2
+  	  key = keypad.waitForKey();
+  	  delay(dotLen);
+	
+   	 combo[1] = key;
+
+   	 //Key 3
+   	 key = keypad.waitForKey();
+   	 delay(dotLen);
+   	 combo[2] = key;
+
+   	 //Key 4
+   	 key = keypad.waitForKey();
+   	 delay(dotLen);
+    	combo[3] = key;
+
+    	//Compares users input to current password and outputs a green LED if the password is correct else it emits a tone
+  	  for (int i = 0; i < 4; i++) {
+     	 if (combo[i] == password.charAt(i)) { // Comparing passwords
+     	   comboCorrect += 1;
+    	  }
+   	 }
+ 	   if (comboCorrect == 4) { // 5 Dots in a row after entering the password signifies a win
+    	  MorseDot();
+    	  MorseDot();
+  	    MorseDot();
+    	  MorseDot();
+ 	     MorseDot();
+   	   winMorse = 1;
+ 	   }
+ 	   else { // else the errorcount is 1 and the clock moves faster
+ 	     errorCountMorse = 1;
+ 	   }
+  	}
+
+Demo Video: https://www.youtube.com/watch?v=u-RXUDLn1c0&feature=youtu.be
