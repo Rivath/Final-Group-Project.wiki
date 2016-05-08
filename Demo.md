@@ -1,1 +1,3 @@
 DEMO https://www.youtube.com/watch?v=cbyaJ1wQoiw&feature=youtu.be
+
+Rather than explain everything again. We used our demo here to play the actual game and show that it is completely functional. In each group member's wiki is a video explaining their part of the bomb and how it works in more detail. This way we could explain the game without having to stop and explain whenever we did something, especially with the timed aspect of the game.
