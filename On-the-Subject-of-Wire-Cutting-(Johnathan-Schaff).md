@@ -2,32 +2,32 @@
 
 One of the puzzles associated with Keep Talking and Nobody Explodes bomb is wire cutting. In the video game, actual wires are cut depending on the order and color of the wires. However, for a tangible game this isn't actually possible due to the physical component of the wires requiring replacement after each game. Instead, we decided to go digital and create wires on a screen. This decision required some form of interaction with the screen so that the player could choose what wire they wanted cut based on the manual. Ultimately we ended up using a touch screen module for the Arduino Uno.
 
+###Figure(1) Original Touch Screen Module
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/1.jpg)
-
-Figure(1) Original Touch Screen Module
 
 # Touch Screen
 
 The specific module is the UNO R3 2.8 TFT Touch Screen with SD Card Socket for Arduino Board Module. It uses the ILI 9341 chipset as the main LCD display. The main problem with using this specific module is that it is a shield for the Arduino Uno, and when placed on the Arduino Uno only 4 pins where technically unused. Also none of those 4 pins where digital or analog, so the problem of using the Arduino to control the touchscreen and also communicate with another Arduino was not possible. So the first step to fixing this problem was turning the touchscreen shield into a touchscreen breakout, and then figuring which pins were simply header pins that were not needed for functionality. The size of the module itself prevents placing it simply on one breadboard, so we used two separate breadboards to be able to fit the pins on both breadboards. This placement also required bending the pins slightly due to the Arduino pin slots not being the same distance apart compared to a breadboard. However, we were successfully able to wire the board to make it into a breakout touchscreen. We also decided to leave some of the wires in front of the board to make it harder to see the actual screen. While it isn't completely realistic, wire cutting for a bomb should involve a lot of wires and precision would be expected to ensure the proper wire is cut.
 
+###Figure(2) Breakout Touch Screen Modification)
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/2.jpg)
-
-Figure(2) Breakout Touch Screen Modification)
 
 After some testing, we realized that we could free up several pins for use. There were 4 pins used for communicating with the micro SD card that we didn't plan on using, so we were able to use digital pins 10, 11, 12, and 13 on the Arduino if needed. More importantly, the analog pin A5 was not needed for the touchscreen module to function, which allowed for communication between the touchscreen micro controller and the main controller running the other three puzzles for the game. However, we didn't end up using the analog pin for communication, as it was more useful for seeding the randomseed() function. Instead, we found out that the SoftwareSerial pins, which are the digital pins 0 and 1 were also unused by the touchscreen. This meant that the Arduino Mega and the Arduino Uno could communicate via those two pins instead to make it communication easier. However, we had a great deal of difficulty communicating between the two different micro-controllers. After some consideration, we had to decide between using the Uno separate from the other game logic, or using a push button to control the signal for successful completion. Although it isn't the best solution, we decided to use a push button on the users end to send the puzzle complete or puzzle failure signal. We had originally thought about running all four modules on one Arduino Mega, but this was not possible due to specification of the touchscreen module for the Arduino Uno. Wiring the TFT module to the Mega would be extremely difficult and would also take up a significant amount of space compared to separating it from the Arduino Mega. Also, on the Arduino Uno running the touchscreen module code, approximately 80% - 85% of the storage was required to run the program. Luckily, the storage space was enough to handle the program, and didn't overload the Uno. In some versions of the code used, we hit around 95 % of the space used for the Uno.
 
+###Figure(3) Storage Space for WireCutting Program 
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/3.png)
 
-Figure(3) Storage Space for WireCutting Program 
-
-![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/4.png)
 
 ###Figure(4) Block Diagram for LCD Touch screen
+![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/4.png)
+
+
 
 # Game Logic and Code
-![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/5.PNG)
 
-Figure(5) Game Logic Tree for the wire cutting game
+
+###Figure(5) Game Logic Tree for the wire cutting game
+![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Wire-Cutting-Pictures/5.PNG)
 
 Now that the physical components were setup, the next part to complete was actually programming the puzzle to work on the touchscreen. Essentially, most of the programs running on the touchscreen module have a similar initial start. The modified libraries for the Adafruit_GFX.h, Adafruit_TFTLCD.h, and the Touchscreen.h libraries are all needed for proper communication with the module. After setting up the correct pin configurations for the LCD screen, and the correct pin configurations for receiving and interpreting the touch, the main program actually starts. The LCD screen uses the 5 of the 6 analog pins for reading, writing, and other functions like command. Two of the analog pins are used for acquiring the touch coordinates. Then the rest of the pins are either used for sending the signal to the screen or power pins. Through exploration, I've continued to find unnecessary pins. Now the important part of the code came from setting up all the variables to be random, or as close to random as possible. This randomness was one of the problems initially with this puzzle.
 
