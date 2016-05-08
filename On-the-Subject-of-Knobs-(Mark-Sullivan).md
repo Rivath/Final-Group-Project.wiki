@@ -17,6 +17,13 @@ The potentiometer is the device that looks like a knob on the side. A potentiome
  
 Next on the arudino is a 10 light array of LEDs, 8 of which are used. Each light is hooked up to a different digital pin on the arduino and is in series with a 220 Ohm resistor. To operate these, 20, 8-length light sequences have been created and 4 of those sequences assigned to each knob position. One of these light sequences will be chosen at random and be sent to display on the LEDs when the arduino is started. Once the user turns the knob and flips the switch the lights will either all light up indicating the user has correctly answered or the lights will flash once indicating you answered incorrectly. Turning on/off all the lights is as simple as looping through 8 numbers and selecting the pin corresponding to the loop count and adjusting the light. Additionally on a wrong answer a tick will be added to the error count speeding up the countdown. 
 
+String lightsArray[20] = {"10001100", "01010010", "01001010", "01100001",
+                          "00010101", "00001011", "11000100", "10000101",
+                          "00000111", "01000110", "11010000", "01100010",
+                          "00101100", "10100100", "00100110", "01100100",
+                          "00010110", "01000101", "10100001", "10101000"
+                         };
+
 The final piece of the device is a simple switch. The switches function in the game is to allow the user to submit their answer. If the user flips the switch to the opposite position it currently is, the win condition will be checked. This works from either starting position, just flipping the switch to a new position will accept the answer.The switch is simply connected between power and ground and one pin to an arduino digital pin. The switch will either allow current to flow or it will not. When the arduino reads the digital pin it will either see 1 or 0. When the program is started the original position of the switch is recorded. Then on every loop the pin is re-read and if the position is not the same it goes and checks the win position. At the same time it will reset the original switch position to the new position.
 
 
