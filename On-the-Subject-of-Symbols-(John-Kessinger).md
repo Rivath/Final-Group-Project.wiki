@@ -12,7 +12,7 @@ Figure(2) The Symbols Page in Our Difusal Manual
 
 In creating the gamecode I started with the Adafruit_RGBLCDShield.h library example "Hello World" which demonstrated some of the basic functions of the shield such as button functionality and how to display variables and strings to various parts of the LCD screen. (https://github.com/Rivath/Final-Group-Project/tree/master/HelloWorld)
 
-One of the biggest parts of this puzzle is the random choosing of both the columns and then the symbols within the columns. However this brought up the first issue as the Arduino rand() is somewhat lacking and upon further experimentation I decided to try and find some other way to insure randomness.
+One of the biggest parts of this puzzle is the random choosing of both the columns and then the symbols within the columns. However this brought up the first issue as the Arduino rand() funstion is somewhat lacking and upon further experimentation I decided to try and find some other way to insure randomness.
 
 https://programmingelectronics.com/using-random-numbers-with-arduino/
 (Link discusses randomness with Arduino)
@@ -26,5 +26,5 @@ Each symbol has a 4 digit code assigned to it so I created several methods to ke
 
 So now I was able to randomly assign and display the symbols I wanted so the next part is was to add as user input by using the buttons already a part of the LCD shield. 
 
-To keep track of the 
+To keep track of the order in which the buttons were clicked I used the button pressing example from the HelloWorld example to simply say if a button had been clicked or not. I then used a case statement based on the total number of entries to determine the order in which they were pressed by comparing if any of the other buttons had been clicked or not. Once the order was determined it was then compared to the values chosen by the array shuffler that was used to generate the symbols. Since the correct order would be from lowest to highest if the button order was correct then the array index would go from smallest to largest as well and could be checked by comparing the index values and whether they were smaller or greater. In each logic branch if the order pressed and order displayed was a match a series of varaibles would be changed from 0 to 1. If all of these variables added to 4 it indicated the correct order was entered and a "correct" message was displayed on the screen. No additional inputs would be accepted after this point.
 
