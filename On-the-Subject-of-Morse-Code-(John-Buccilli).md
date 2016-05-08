@@ -1,9 +1,12 @@
 This side of the box outputs one of 16 four letter word in Morse code from an 8 ohm speaker. Each of these set words has a unique password that the user inputs via the 4 x 4 keypad. One user, which is in front of the box, will be able to hear the Morse code and figure out the pattern of dots and dashes the relay to the other user to decode. The person decoding, which is in front of the manual, then relays the password back to be entered. The user only has one attempt at entering the correct password, so there is no margin for error in inputting just as if it was a real bomb!
 
-Figure 1
+Figure 1:
+
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/morse_code.png)
 
-The Figure 1 shows how to decode Morse code into English letters. This was used to make the the function charToMorse(). This is a void method that calls for a char value. That char value is the variable that is inputted into the switch statement. Each letter is it's own case
+
+
+The Figure 1 shows how to decode Morse code into English letters. This was used to make the the function charToMorse(). This is a void method that calls for a char value. That char value is the variable that is inputted into the switch statement. Each letter is it's own case.
 
 	// Character Conversion to Morse Code
 	void CharToMorse(char letter) {
