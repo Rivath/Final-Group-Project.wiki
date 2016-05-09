@@ -9,20 +9,25 @@ Figure (1) Eagle PCB Diagram of LCD Shield
 
 Chip Datasheet: https://www.adafruit.com/datasheets/mcp23017.pdf 
 
+The shield only uses 4 pins and can be wired as a breakout bored like so:
+
+![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Symbol-Wiring.PNG)  
+Figure (2) LCD Shield Wiring
+
 Like the virtual version 4 symbols were generated but because the LCD could only store 8 custom characters symbols were created by combining 4 LCD segments into one with the spacing as shown below:
 
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/lcd.PNG)  
-Figure (2) LCD Symbol Position
+Figure (3) LCD Symbol Position
 
 8 custom characters were created in a way that they would connect together or otherwise show describable shapes. The 27 character I created then were imposed on the actual game manual symbols to create the desired list of arrays which would be constructed in separate functions within the game code.
 
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/Bomb-Difusal-Manual/Manual_page_6.PNG)
-Figure (3) The Symbols Page in Our Difusal Manual
+Figure (4) The Symbols Page in Our Difusal Manual
 
 #Creating the Game
 
 ![alt tag](https://github.com/Rivath/Final-Group-Project/blob/master/20160508_142638.jpg)  
-Figure(3) How the Game Looks
+Figure(5) How the Game Looks
 
 In creating the gamecode I started with the Adafruit_RGBLCDShield.h library example "Hello World" which demonstrated some of the basic functions of the shield such as button functionality and how to display variables and strings to various parts of the LCD screen. (https://github.com/Rivath/Final-Group-Project/blob/master/LCD-Shield-Libraries/Adafruit_RGB_LCD_Shield_Library_master/examples/HelloWorld/HelloWorld.ino)
 
