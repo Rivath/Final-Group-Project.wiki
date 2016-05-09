@@ -424,4 +424,13 @@ The same getKey() function allows for the '#' key to act as the indicator key th
  	   }
   	}
 
+Added Value:
+
+To use the keypad header file and the keypad itself I looked at the arduino examples with the keypad. 
+I added the use of the key inputs to start the speaker creating sounds. Also the use of a key to signal the user is 
+ready to input data. The use of the speaker was based off previous experience. The case and switch statement for
+cahrToMorse() were added by me to set the alphabet of Morse code to the speaker output. The other case statement was added by
+myself to set the unique passwords and Morse code words together. Other additions include loop logic and other basic
+programming functions.
+
 Demo Video: https://www.youtube.com/watch?v=u-RXUDLn1c0&feature=youtu.be
